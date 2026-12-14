@@ -10,7 +10,16 @@
   * `sensors_mpu.c` — нативный HAL акселерометра (`sensors.default.so`) для датчика `MPU6500` (`/dev/input/event5`, автоповорот экрана).
   * `term_shell.c` — автономный C-шелл с встроенными утилитами (`ls`, `cat`, `rm`, `mkdir`, `sysinfo`, `mountsd`).
   * `patch_fatvolid.py` — патчер `libandroid_runtime.so` (`getFatVolumeId` для работы `MediaProvider` на разделе `ext4`).
-* `system_cm7_gt-i9300i.tar.gz` — полный очищенный образ каталога `/system` порта без пользовательских данных.
+* `system_cm7_gt-i9300i.tar.gz.part_*` — полный очищенный образ каталога `/system` порта без пользовательских данных (разбит на части по 20 МБ).
+
+## Распаковка архива `system`
+
+Чтобы собрать и распаковать полный каталог `/system` на Linux/macOS:
+
+```sh
+cat system_cm7_gt-i9300i.tar.gz.part_* > system_cm7_gt-i9300i.tar.gz
+tar -xzf system_cm7_gt-i9300i.tar.gz
+```
 
 ## Статус компонентов
 
